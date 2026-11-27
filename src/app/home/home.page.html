@@ -7,15 +7,17 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
-  <img src="assets/img/logo.png" alt="Logo de mi aplicación" style="width: 400px; height: 500pxs; display: block; margin: 0 auto;"> 
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <ion-header collapse="condense">
+
     <ion-toolbar color="primary">
       <ion-title size="large">Biblioteca</ion-title>
     </ion-toolbar>
   </ion-header>
+    <img src="assets/img/logo.png" alt="Logo de mi aplicación"
+    style="width: 400px; height: 500pxs; display: block; margin: 0 auto;">
 
   <div *ngIf="listaDeLibros.length === 0" class="mensaje-vacio ion-text-center">
     <p>¡Enhorabuena!</p>
