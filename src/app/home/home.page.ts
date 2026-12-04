@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -18,9 +18,14 @@ import {
   IonInput,
   IonSelect,
   IonSelectOption,
+  IonCheckbox,
+  IonLabel,
+  IonSkeletonText,
   ToastController,
   AlertController,
-  ModalController
+  ModalController,
+  AnimationController,
+  Animation
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
@@ -65,10 +70,18 @@ export interface Libro {
     IonInput,
     IonSelect,
     IonSelectOption,
+    IonCheckbox,
+    IonLabel,
+    IonSkeletonText,
     TaskItemComponent
   ]
 })
 export class HomePage {
+  @ViewChild('gridLibros', { read: ElementRef }) gridLibros?: ElementRef;
+  private animacionGrid?: Animation;
+
+  public cargando: boolean = true;
+
   nuevoLibro: Libro = {
     id: 0,
     titulo: '',
@@ -83,7 +96,7 @@ export class HomePage {
     destacado: false
   };
 
-  listaDeLibros: Libro[] = [
+  private librosIniciales: Libro[] = [
     {
       id: 1,
       titulo: 'Don Quijote de la Mancha',
@@ -476,12 +489,37 @@ export class HomePage {
     }
   ];
 
+  listaDeLibros: Libro[] = [];
+
   constructor(
     private toastController: ToastController,
     private alertController: AlertController,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private animationCtrl: AnimationController,
+    private cdr: ChangeDetectorRef
   ) {
     addIcons({ settingsOutline });
+
+    setTimeout(() => {
+      this.listaDeLibros = [...this.librosIniciales];
+      this.cargando = false;
+      this.cdr.detectChanges();
+      this.reproducirAnimacionGrid();
+    }, 2000);
+  }
+
+  private reproducirAnimacionGrid() {
+    if (!this.gridLibros?.nativeElement) return;
+
+    this.animacionGrid = this.animationCtrl
+      .create()
+      .addElement(this.gridLibros.nativeElement)
+      .duration(700)
+      .easing('ease-out')
+      .fromTo('transform', 'translateY(24px)', 'translateY(0px)')
+      .fromTo('opacity', '0', '1');
+
+    this.animacionGrid.play();
   }
 
   agregarLibro() {

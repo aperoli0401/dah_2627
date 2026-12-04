@@ -1,28 +1,53 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { GestureController, Gesture } from '@ionic/angular';
 import { Libro } from '../../interfaces/libros';
-
-// 1. Importamos los componentes de Ionic que usaremos en el HTML
-import { IonCard, IonItem, IonCheckbox, IonLabel, IonButton, IonBadge, IonSelect, IonSelectOption} from '@ionic/angular';
-// 2. Importamos CommoModule para poder usar directivas como [clas.tachado]
-import { CommonModule, UpperCasePipe } from '@angular/common'; // Importamos tambien el UpperCasePipe
+import { IonCard, IonItem, IonCheckbox, IonLabel, IonButton, IonBadge, IonSelect, IonSelectOption } from '@ionic/angular';
+import { CommonModule, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-task-item',
   templateUrl: './libro-item.component.html',
   styleUrls: ['./libro-item.component.scss'],
-  standalone: true, 
-  imports: [CommonModule, IonCard, IonItem, IonCheckbox, IonLabel, IonButton, IonBadge, UpperCasePipe, IonSelect, IonSelectOption] // 3. Registramos los módulos y compnentes en el array 'imports'
+  standalone: true,
+  imports: [CommonModule, IonCard, IonItem, IonCheckbox, IonLabel, IonButton, IonBadge, UpperCasePipe, IonSelect, IonSelectOption]
 })
-export class TaskItemComponent {
+export class TaskItemComponent implements AfterViewInit {
 
-  @Input() libro: Libro | undefined; // Permite manejar casos sin datos
-  
-  constructor() { }
+  @Input() libro: Libro | undefined;
+  @ViewChild('card', { read: ElementRef }) card!: ElementRef;
+
+  constructor(private gestureCtrl: GestureController) { }
+
+  ngAfterViewInit() {
+    if (!this.card) return;
+
+    const gesture: Gesture = this.gestureCtrl.create({
+      el: this.card.nativeElement,
+      gestureName: 'swipe-libro',
+      threshold: 15,
+      onMove: (ev) => {
+        if (ev.deltaX < 0) {
+          this.card.nativeElement.style.transform = `translateX(${ev.deltaX}px)`;
+        }
+      },
+      onEnd: (ev) => {
+        const swipeThreshold = this.card.nativeElement.offsetWidth * 0.4;
+        if (Math.abs(ev.deltaX) > swipeThreshold) {
+          this.card.nativeElement.style.transform = `translateX(-100%)`;
+          console.log('Gesto completado en libro:', this.libro?.titulo);
+        } else {
+          this.card.nativeElement.style.transition = '.2s ease-out';
+          this.card.nativeElement.style.transform = `translateX(0px)`;
+        }
+      }
+    });
+
+    gesture.enable(true);
+  }
 
   mostrarDetalles() {
     if (this.libro) {
       console.log('Datos del libro:', this.libro);
     }
   }
-
 }

@@ -78,17 +78,37 @@
       Modal</ion-button>
   </div>
 
-  <div *ngIf="listaDeLibros.length === 0" class="mensaje-vacio ion-text-center">
-    <p>¡Enhorabuena!</p>
-    <p>No hay libros pendientes en la biblioteca.</p>
+  <!-- SECCIÓN DE CARGA (SKELETON - Punto 3.11) -->
+  <div *ngIf="cargando">
+    <ion-list>
+      <ion-item *ngFor="let i of [1, 2, 3]">
+        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
+        <ion-label>
+          <h3>
+            <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+          </h3>
+          <p>
+            <ion-skeleton-text [animated]="true" style="width: 50%;"></ion-skeleton-text>
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
   </div>
 
-  <ion-grid>
-    <ion-row class="ion-align-items-center ion-justify-content-center">
-      <ion-col size="12" size-md="6" size-lg="4"
-        *ngFor="let libro of listaDeLibros">
-        <app-task-item [libro]="libro"></app-task-item>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+  <!-- SECCIÓN DE CONTENIDO REAL -->
+  <div *ngIf="!cargando">
+    <div *ngIf="listaDeLibros.length === 0" class="mensaje-vacio ion-text-center">
+      <p>¡Enhorabuena!</p>
+      <p>No hay libros pendientes en la biblioteca.</p>
+    </div>
+
+    <ion-grid #gridLibros>
+      <ion-row class="ion-align-items-center ion-justify-content-center">
+        <ion-col size="12" size-md="6" size-lg="4"
+          *ngFor="let libro of listaDeLibros">
+          <app-task-item [libro]="libro"></app-task-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
 </ion-content>
