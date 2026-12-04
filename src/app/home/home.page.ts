@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
   IonContent,
@@ -11,12 +12,34 @@ import {
   IonCol,
   IonButton,
   IonButtons,
-  IonIcon
+  IonIcon,
+  IonList,
+  IonItem,
+  IonInput,
+  IonSelect,
+  IonSelectOption,
+  ToastController,
+  AlertController,
+  ModalController
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
 import { TaskItemComponent } from '../components/libro-item/libro-item.component';
-import { HeaderComponent } from '../components/header/header.component';
+import { DetalleModalComponent } from '../components/detalle-modal/detalle-modal.component';
+
+export interface Libro {
+  id: number;
+  titulo: string;
+  autor: string;
+  genero: string;
+  anioPublicacion: number;
+  paginas: number;
+  descripcion: string;
+  completado: boolean;
+  puntuacion: number;
+  imagen: string;
+  destacado: boolean;
+}
 
 @Component({
   selector: 'app-home',
@@ -25,6 +48,7 @@ import { HeaderComponent } from '../components/header/header.component';
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterLink,
     IonContent,
     IonHeader,
@@ -36,12 +60,30 @@ import { HeaderComponent } from '../components/header/header.component';
     IonButton,
     IonButtons,
     IonIcon,
-    TaskItemComponent,
-    HeaderComponent
+    IonList,
+    IonItem,
+    IonInput,
+    IonSelect,
+    IonSelectOption,
+    TaskItemComponent
   ]
 })
 export class HomePage {
-  listaDeLibros = [
+  nuevoLibro: Libro = {
+    id: 0,
+    titulo: '',
+    autor: '',
+    genero: 'Novela',
+    anioPublicacion: new Date().getFullYear(),
+    paginas: 100,
+    descripcion: '',
+    completado: false,
+    puntuacion: 4,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg',
+    destacado: false
+  };
+
+  listaDeLibros: Libro[] = [
     {
       id: 1,
       titulo: 'Don Quijote de la Mancha',
@@ -434,7 +476,111 @@ export class HomePage {
     }
   ];
 
-  constructor() {
+  constructor(
+    private toastController: ToastController,
+    private alertController: AlertController,
+    private modalController: ModalController
+  ) {
     addIcons({ settingsOutline });
+  }
+
+  agregarLibro() {
+    if (this.nuevoLibro.titulo.trim().length === 0 || this.nuevoLibro.autor.trim().length === 0) {
+      this.mostrarToast('Completa al menos el título y el autor', 'warning');
+      return;
+    }
+
+    const libroParaAnadir: Libro = {
+      ...this.nuevoLibro,
+      id: Date.now()
+    };
+
+    this.listaDeLibros.unshift(libroParaAnadir);
+
+    this.nuevoLibro = {
+      id: 0,
+      titulo: '',
+      autor: '',
+      genero: 'Novela',
+      anioPublicacion: new Date().getFullYear(),
+      paginas: 100,
+      descripcion: '',
+      completado: false,
+      puntuacion: 4,
+      imagen: 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg',
+      destacado: false
+    };
+
+    this.mostrarToast('Libro añadido correctamente', 'success');
+  }
+
+  async mostrarToast(mensaje: string = '¡Hola! Esto es una notificación Toast.', color: string = 'success') {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 2000,
+      position: 'bottom',
+      color,
+      buttons: ['OK']
+    });
+    await toast.present();
+  }
+
+  async mostrarAlertaSimple() {
+    const alert = await this.alertController.create({
+      header: 'Información',
+      subHeader: 'Biblioteca Personal',
+      message: `Tienes ${this.listaDeLibros.length} libros en tu catálogo.`,
+      buttons: ['Entendido']
+    });
+    await alert.present();
+  }
+
+  async mostrarAlertaConfirmacion(libro?: Libro) {
+    const objetivo = libro ?? this.listaDeLibros[0];
+    if (!objetivo) return;
+
+    const alert = await this.alertController.create({
+      header: '¿Estás seguro?',
+      message: `Se eliminará "${objetivo.titulo}". Esta acción no se puede deshacer.`,
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          handler: () => {
+            console.log('Eliminación cancelada');
+          }
+        },
+        {
+          text: 'Eliminar',
+          role: 'confirm',
+          handler: () => {
+            this.listaDeLibros = this.listaDeLibros.filter((l) => l.id !== objetivo.id);
+            this.mostrarToast('Libro eliminado', 'danger');
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
+  async abrirModal(libro?: Libro) {
+    const seleccionado = libro ?? this.listaDeLibros[0];
+    const modal = await this.modalController.create({
+      component: DetalleModalComponent,
+      componentProps: {
+        mensaje: 'Detalle abierto desde HomePage',
+        libro: seleccionado
+      }
+    });
+
+    await modal.present();
+
+    const { data, role } = await modal.onDidDismiss();
+    if (role === 'confirm') {
+      console.log('Modal cerrado. Datos recibidos:', data);
+      if (seleccionado && data?.leido) {
+        seleccionado.completado = true;
+      }
+    }
   }
 }
