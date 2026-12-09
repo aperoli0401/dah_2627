@@ -1,19 +1,27 @@
 <ion-card #card *ngIf="libro" [class.borde-destacado]="libro.destacado">
   <ion-item>
-    <ion-checkbox 
-      slot="start" 
+    <ion-checkbox
+      slot="start"
       [checked]="libro.completado"
       (ionChange)="libro.completado = $event.detail.checked">
     </ion-checkbox>
-    
+
+    <ion-thumbnail slot="start" *ngIf="libro.imagen">
+      <img
+        [src]="libro.imagen"
+        [alt]="'Portada de ' + libro.titulo"
+        (error)="$event.target.style.display = 'none'" />
+    </ion-thumbnail>
+
     <ion-label [class.tachado]="libro.completado">
-      {{ libro.titulo | uppercase }}
+      <h3>{{ libro.titulo | uppercase }}</h3>
+      <p>{{ libro.autor }}</p>
     </ion-label>
 
-    <ion-select 
-      slot="end" 
-      interface="popover" 
-      [value]="libro.destacado" 
+    <ion-select
+      slot="end"
+      interface="popover"
+      [value]="libro.destacado"
       (ionChange)="libro.destacado = $event.detail.value">
       <ion-select-option [value]="false">Normal</ion-select-option>
       <ion-select-option [value]="true">Favorito</ion-select-option>

@@ -2,7 +2,10 @@
   <ion-toolbar color="primary">
     <ion-title>Biblioteca</ion-title>
     <ion-buttons slot="end">
-      <ion-button routerLink="/ajustes">
+      <ion-button (click)="mostrarAlertaSimple()" aria-label="Información">
+        <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/ajustes" aria-label="Ajustes">
         <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
@@ -10,93 +13,140 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-header collapse="condense">
-    <ion-toolbar color="primary">
-      <ion-title size="large">Biblioteca</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <img src="assets/img/logo.png" alt="Logo de mi aplicación"
-    style="width: 400px; height: 300px; display: block; margin: 0 auto;">
-
-  <!-- FORMULARIO PARA AÑADIR LIBROS (Punto 3.9) -->
-  <ion-list>
-    <ion-item>
-      <ion-input
-        label="Título del libro"
-        label-placement="floating"
-        placeholder="Ej: El nombre del viento"
-        [(ngModel)]="nuevoLibro.titulo">
-      </ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-input
-        label="Autor"
-        label-placement="floating"
-        placeholder="Ej: Patrick Rothfuss"
-        [(ngModel)]="nuevoLibro.autor">
-      </ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-select
-        label="Género"
-        label-placement="floating"
-        [(ngModel)]="nuevoLibro.genero">
-        <ion-select-option value="Novela">Novela</ion-select-option>
-        <ion-select-option value="Fantasía">Fantasía</ion-select-option>
-        <ion-select-option value="Ciencia ficción">Ciencia
-          ficción</ion-select-option>
-        <ion-select-option value="Misterio">Misterio</ion-select-option>
-        <ion-select-option value="Suspenso">Suspenso</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-input
-        type="number"
-        label="Páginas"
-        label-placement="floating"
-        [(ngModel)]="nuevoLibro.paginas">
-      </ion-input>
-    </ion-item>
-  </ion-list>
-
-  <ion-button expand="block" (click)="agregarLibro()"
-    class="ion-margin-top ion-margin-bottom">
-    Añadir Libro
-  </ion-button>
-
-  <div class="ion-padding">
-    <ion-button expand="block" (click)="mostrarToast()">Toast</ion-button>
-    <ion-button expand="block" color="secondary"
-      (click)="mostrarAlertaSimple()">Alerta Informativa</ion-button>
-    <ion-button expand="block" color="danger"
-      (click)="mostrarAlertaConfirmacion()">Alerta Confirmación</ion-button>
-    <ion-button expand="block" color="warning" (click)="abrirModal()">Abrir
-      Modal</ion-button>
-  </div>
-
-  <!-- SECCIÓN DE CARGA (SKELETON - Punto 3.11) -->
+  <!-- ESTADO SKELETON DE TODA LA PÁGINA -->
   <div *ngIf="cargando">
+    <!-- Logo -->
+    <div style="width: 400px; max-width: 100%; height: 300px; margin: 0 auto 16px; border-radius: 12px; overflow: hidden;">
+      <ion-skeleton-text [animated]="true" style="width: 100%; height: 100%;"></ion-skeleton-text>
+    </div>
+
+    <!-- Formulario (Título, Autor, Género, Páginas, URL de portada + Botón Añadir Libro) -->
     <ion-list>
-      <ion-item *ngFor="let i of [1, 2, 3]">
-        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
-        <ion-label>
-          <h3>
-            <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
-          </h3>
-          <p>
-            <ion-skeleton-text [animated]="true" style="width: 50%;"></ion-skeleton-text>
-          </p>
-        </ion-label>
+      <ion-item lines="full" *ngFor="let campo of [1, 2, 3, 4, 5]">
+        <div style="width: 100%; padding: 8px 0;">
+          <ion-skeleton-text [animated]="true" style="width: 28%; height: 12px; margin-bottom: 8px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 85%; height: 18px;"></ion-skeleton-text>
+        </div>
       </ion-item>
     </ion-list>
+
+    <div class="ion-margin-top ion-margin-bottom">
+      <ion-skeleton-text [animated]="true" style="width: 100%; height: 42px; border-radius: 8px;"></ion-skeleton-text>
+    </div>
+
+    <!-- Rejilla de tarjetas de libros -->
+    <ion-grid>
+      <ion-row class="ion-align-items-center ion-justify-content-center">
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let i of [1, 2, 3, 4, 5, 6]">
+          <ion-card>
+            <ion-item lines="none">
+              <ion-skeleton-text
+                slot="start"
+                [animated]="true"
+                style="width: 20px; height: 20px; border-radius: 4px;">
+              </ion-skeleton-text>
+
+              <ion-thumbnail slot="start">
+                <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+              </ion-thumbnail>
+
+              <ion-label>
+                <h3>
+                  <ion-skeleton-text [animated]="true" style="width: 75%; height: 16px;"></ion-skeleton-text>
+                </h3>
+                <p style="margin-top: 6px;">
+                  <ion-skeleton-text [animated]="true" style="width: 50%; height: 13px;"></ion-skeleton-text>
+                </p>
+              </ion-label>
+
+              <ion-skeleton-text
+                slot="end"
+                [animated]="true"
+                style="width: 68px; height: 24px; border-radius: 6px; margin-right: 6px;">
+              </ion-skeleton-text>
+
+              <ion-skeleton-text
+                slot="end"
+                [animated]="true"
+                style="width: 42px; height: 32px; border-radius: 8px;">
+              </ion-skeleton-text>
+            </ion-item>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
   </div>
 
-  <!-- SECCIÓN DE CONTENIDO REAL -->
+  <!-- CONTENIDO REAL -->
   <div *ngIf="!cargando">
+    <ion-header collapse="condense">
+      <ion-toolbar color="primary">
+        <ion-title size="large">Biblioteca</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <img src="assets/img/logo.png" alt="Logo de mi aplicación"
+      style="width: 400px; height: 300px; display: block; margin: 0 auto;">
+
+    <!-- FORMULARIO PARA AÑADIR LIBROS (Punto 3.9) -->
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Título del libro"
+          label-placement="floating"
+          placeholder="Ej: El nombre del viento"
+          [(ngModel)]="nuevoLibro.titulo">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Autor"
+          label-placement="floating"
+          placeholder="Ej: Patrick Rothfuss"
+          [(ngModel)]="nuevoLibro.autor">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Género"
+          label-placement="floating"
+          [(ngModel)]="nuevoLibro.genero">
+          <ion-select-option value="Novela">Novela</ion-select-option>
+          <ion-select-option value="Fantasía">Fantasía</ion-select-option>
+          <ion-select-option value="Ciencia ficción">Ciencia
+            ficción</ion-select-option>
+          <ion-select-option value="Misterio">Misterio</ion-select-option>
+          <ion-select-option value="Suspenso">Suspenso</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="number"
+          label="Páginas"
+          label-placement="floating"
+          [(ngModel)]="nuevoLibro.paginas">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="url"
+          label="URL de portada"
+          label-placement="floating"
+          placeholder="https://... o assets/img/portadas/..."
+          [(ngModel)]="nuevoLibro.imagen">
+        </ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" (click)="agregarLibro()"
+      class="ion-margin-top ion-margin-bottom">
+      Añadir Libro
+    </ion-button>
+
     <div *ngIf="listaDeLibros.length === 0" class="mensaje-vacio ion-text-center">
       <p>¡Enhorabuena!</p>
       <p>No hay libros pendientes en la biblioteca.</p>
@@ -106,7 +156,11 @@
       <ion-row class="ion-align-items-center ion-justify-content-center">
         <ion-col size="12" size-md="6" size-lg="4"
           *ngFor="let libro of listaDeLibros">
-          <app-task-item [libro]="libro"></app-task-item>
+          <app-task-item
+            [libro]="libro"
+            (eliminar)="eliminarLibro($event)"
+            (ver)="abrirModal($event)">
+          </app-task-item>
         </ion-col>
       </ion-row>
     </ion-grid>

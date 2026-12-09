@@ -9,5 +9,5 @@ export interface Libro {
   completado: boolean;
   puntuacion: number; // De 0 a 5
   imagen: string;
-  destacado?: boolean; // Nueva propiedad añadida
+  destacado: boolean;
 }

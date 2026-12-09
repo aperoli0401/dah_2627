@@ -20,6 +20,8 @@ import {
   IonSelectOption,
   IonCheckbox,
   IonLabel,
+  IonCard,
+  IonThumbnail,
   IonSkeletonText,
   ToastController,
   AlertController,
@@ -28,23 +30,10 @@ import {
   Animation
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { settingsOutline } from 'ionicons/icons';
+import { settingsOutline, informationCircleOutline } from 'ionicons/icons';
 import { TaskItemComponent } from '../components/libro-item/libro-item.component';
 import { DetalleModalComponent } from '../components/detalle-modal/detalle-modal.component';
-
-export interface Libro {
-  id: number;
-  titulo: string;
-  autor: string;
-  genero: string;
-  anioPublicacion: number;
-  paginas: number;
-  descripcion: string;
-  completado: boolean;
-  puntuacion: number;
-  imagen: string;
-  destacado: boolean;
-}
+import { Libro } from '../interfaces/libros';
 
 @Component({
   selector: 'app-home',
@@ -67,6 +56,8 @@ export interface Libro {
     IonIcon,
     IonList,
     IonItem,
+    IonThumbnail,
+    IonCard,
     IonInput,
     IonSelect,
     IonSelectOption,
@@ -92,7 +83,7 @@ export class HomePage {
     descripcion: '',
     completado: false,
     puntuacion: 4,
-    imagen: 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg',
+    imagen: 'assets/img/portadas/orgullo y prejuicio.webp',
     destacado: false
   };
 
@@ -107,7 +98,7 @@ export class HomePage {
       descripcion: 'Obra cumbre de la literatura española.',
       completado: true,
       puntuacion: 5,
-      imagen: 'https://imgs.search.brave.com/gyp-fd6yrImtFOKR7hbD4v6ANw1V_hYwrrsjl-6tNX8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/bGlicmVyaWFhbGJl/cnRpLmNvbS9tZWRp/YS9pbWcvcG9ydGFk/YXMvX3Zpc2RfMDAw/MEpQRzAyVVFRLmpw/Zw',
+      imagen: 'assets/img/portadas/don_quijote.webp',
       destacado: true
     },
     {
@@ -120,7 +111,7 @@ export class HomePage {
       descripcion: 'Novela de ciencia ficción distópica.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780451524935-M.jpg',
+      imagen: 'assets/img/portadas/1984.webp',
       destacado: false
     },
     {
@@ -133,7 +124,7 @@ export class HomePage {
       descripcion: 'La historia de la familia Buendía.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780060883287-M.jpg',
+      imagen: 'assets/img/portadas/100 años de soledad.webp',
       destacado: true
     },
     {
@@ -146,7 +137,7 @@ export class HomePage {
       descripcion: 'Un pequeño príncipe viaja por el universo.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780156012195-M.jpg',
+      imagen: 'assets/img/portadas/el principito.webp',
       destacado: true
     },
     {
@@ -159,7 +150,7 @@ export class HomePage {
       descripcion: 'Injusticia racial en el sur profundo.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780061120084-M.jpg',
+      imagen: 'assets/img/portadas/matar a un ruiseñor.webp',
       destacado: false
     },
     {
@@ -172,7 +163,7 @@ export class HomePage {
       descripcion: 'La vida de la alta sociedad en los años 20.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780743273565-M.jpg',
+      imagen: 'assets/img/portadas/el gran gatsby.webp',
       destacado: false
     },
     {
@@ -185,7 +176,7 @@ export class HomePage {
       descripcion: 'Costumbres y relaciones en la sociedad británica.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg',
+      imagen: 'assets/img/portadas/orgullo y prejuicio.webp',
       destacado: false
     },
     {
@@ -198,7 +189,7 @@ export class HomePage {
       descripcion: 'Dilemas morales tras cometer un crimen.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780140449136-M.jpg',
+      imagen: 'assets/img/portadas/crimen y castigo.webp',
       destacado: true
     },
     {
@@ -211,7 +202,7 @@ export class HomePage {
       descripcion: 'El largo viaje de regreso a casa de Odiseo.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780140268867-M.jpg',
+      imagen: 'assets/img/portadas/la odisea.webp',
       destacado: false
     },
     {
@@ -224,7 +215,7 @@ export class HomePage {
       descripcion: 'Un mundo donde los libros están prohibidos.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9781451673319-M.jpg',
+      imagen: 'assets/img/portadas/farenheit 451.webp',
       destacado: false
     },
     {
@@ -237,7 +228,7 @@ export class HomePage {
       descripcion: 'La obsesiva caza de una ballena blanca.',
       completado: false,
       puntuacion: 3,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780142437247-M.jpg',
+      imagen: 'assets/img/portadas/moby dick.webp',
       destacado: false
     },
     {
@@ -250,7 +241,7 @@ export class HomePage {
       descripcion: 'Gregor Samsa despierta convertido en insecto.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780553213690-M.jpg',
+      imagen: 'assets/img/portadas/la metamorfosis.webp',
       destacado: false
     },
     {
@@ -263,7 +254,7 @@ export class HomePage {
       descripcion: 'La aventura de Bilbo Bolsón.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg',
+      imagen: 'assets/img/portadas/el hobbit.webp',
       destacado: true
     },
     {
@@ -276,7 +267,7 @@ export class HomePage {
       descripcion: 'Un cementerio de libros olvidados en Barcelona.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780143034902-M.jpg',
+      imagen: 'assets/img/portadas/la sombra del viento.webp',
       destacado: true
     },
     {
@@ -289,7 +280,7 @@ export class HomePage {
       descripcion: 'Supervivencia en un reality mortal.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780439023481-M.jpg',
+      imagen: 'assets/img/portadas/los juegos del hambre.webp',
       destacado: false
     },
     {
@@ -302,7 +293,7 @@ export class HomePage {
       descripcion: 'Inicio de la magia en Hogwarts.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780590353427-M.jpg',
+      imagen: 'assets/img/portadas/harry potter y la piedra filosofal.webp',
       destacado: true
     },
     {
@@ -315,7 +306,7 @@ export class HomePage {
       descripcion: 'Un misterio oculto en obras de arte.',
       completado: false,
       puntuacion: 3,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780307474278-M.jpg',
+      imagen: 'assets/img/portadas/el codigo da vinci.webp',
       destacado: false
     },
     {
@@ -328,7 +319,7 @@ export class HomePage {
       descripcion: 'El clásico vampiro de Transilvania.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780486411095-M.jpg',
+      imagen: 'assets/img/portadas/dracula.webp',
       destacado: false
     },
     {
@@ -341,7 +332,7 @@ export class HomePage {
       descripcion: 'La creación de vida y sus consecuencias.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780486282114-M.jpg',
+      imagen: 'assets/img/portadas/frankenstein.webp',
       destacado: false
     },
     {
@@ -354,7 +345,7 @@ export class HomePage {
       descripcion: 'Redención y justicia en la Francia del siglo XIX.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780451419439-M.jpg',
+      imagen: 'assets/img/portadas/los miserables.webp',
       destacado: false
     },
     {
@@ -367,7 +358,7 @@ export class HomePage {
       descripcion: 'La vida de un perro en el Yukón.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780486264721-M.jpg',
+      imagen: 'assets/img/portadas/la llamada de lo salvaje.webp',
       destacado: false
     },
     {
@@ -380,7 +371,7 @@ export class HomePage {
       descripcion: 'Un pueblo lleno de ecos y fantasmas.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780802133908-M.jpg',
+      imagen: 'assets/img/portadas/pedro paramo.jpg',
       destacado: false
     },
     {
@@ -393,7 +384,7 @@ export class HomePage {
       descripcion: 'Saga familiar en Chile.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9781501117015-M.jpg',
+      imagen: 'assets/img/portadas/la casa de los espiritus.webp',
       destacado: false
     },
     {
@@ -406,7 +397,7 @@ export class HomePage {
       descripcion: 'Un juego psicológico mortal de venganza.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780345453747-M.jpg',
+      imagen: 'assets/img/portadas/el psicoanalista.webp',
       destacado: false
     },
     {
@@ -419,7 +410,7 @@ export class HomePage {
       descripcion: 'Un viaje en busca de un tesoro personal.',
       completado: false,
       puntuacion: 3,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780062315007-M.jpg',
+      imagen: 'assets/img/portadas/el alquimista.webp',
       destacado: false
     },
     {
@@ -432,7 +423,7 @@ export class HomePage {
       descripcion: 'Una epidemia de ceguera blanca asola una ciudad.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780156007757-M.jpg',
+      imagen: 'assets/img/portadas/ensayo sobre la ceguera.webp',
       destacado: true
     },
     {
@@ -445,7 +436,7 @@ export class HomePage {
       descripcion: 'El diario íntimo de un hombre solitario.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9788420471839-M.jpg',
+      imagen: 'assets/img/portadas/la tregua.webp',
       destacado: false
     },
     {
@@ -458,7 +449,7 @@ export class HomePage {
       descripcion: 'Una investigadora en un sanatorio mental.',
       completado: false,
       puntuacion: 5,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9788432225369-M.jpg',
+      imagen: 'assets/img/portadas/los renglones torcidos de dios.webp',
       destacado: true
     },
     {
@@ -471,7 +462,7 @@ export class HomePage {
       descripcion: 'Un cuadro que envejece mientras su dueño no.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780141439570-M.jpg',
+      imagen: 'assets/img/portadas/el retrato de dorian gray.webp',
       destacado: false
     },
     {
@@ -484,7 +475,7 @@ export class HomePage {
       descripcion: 'La obsesión olfativa de un asesino en Francia.',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780140115161-M.jpg',
+      imagen: 'assets/img/portadas/el perfume.webp',
       destacado: false
     }
   ];
@@ -498,7 +489,7 @@ export class HomePage {
     private animationCtrl: AnimationController,
     private cdr: ChangeDetectorRef
   ) {
-    addIcons({ settingsOutline });
+    addIcons({ settingsOutline, informationCircleOutline });
 
     setTimeout(() => {
       this.listaDeLibros = [...this.librosIniciales];
@@ -528,9 +519,14 @@ export class HomePage {
       return;
     }
 
+    const imagenIntroducida = this.nuevoLibro.imagen.trim();
+
     const libroParaAnadir: Libro = {
       ...this.nuevoLibro,
-      id: Date.now()
+      id: Date.now(),
+      imagen: imagenIntroducida.length > 0
+        ? imagenIntroducida
+        : 'assets/img/portadas/orgullo y prejuicio.webp'
     };
 
     this.listaDeLibros.unshift(libroParaAnadir);
@@ -545,11 +541,17 @@ export class HomePage {
       descripcion: '',
       completado: false,
       puntuacion: 4,
-      imagen: 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg',
+      imagen: 'assets/img/portadas/orgullo y prejuicio.webp',
       destacado: false
     };
 
     this.mostrarToast('Libro añadido correctamente', 'success');
+  }
+
+  eliminarLibro(libro: Libro) {
+    this.listaDeLibros = this.listaDeLibros.filter((l) => l.id !== libro.id);
+    this.cdr.detectChanges();
+    this.mostrarToast(`"${libro.titulo}" eliminado`, 'danger');
   }
 
   async mostrarToast(mensaje: string = '¡Hola! Esto es una notificación Toast.', color: string = 'success') {

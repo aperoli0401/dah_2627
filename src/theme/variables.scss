@@ -24,12 +24,9 @@
   --ion-text-color: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    @include dark-theme-variables;
-  }
-}
-
+html.ion-palette-dark,
+html.dark,
+body.ion-palette-dark,
 body.dark {
   @include dark-theme-variables;
 }

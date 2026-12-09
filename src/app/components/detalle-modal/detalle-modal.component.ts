@@ -11,7 +11,7 @@ import {
   IonBadge,
   IonImg
 } from '@ionic/angular';
-import { Libro } from '../../home/home.page';
+import { Libro } from '../../interfaces/libros';
 
 @Component({
   selector: 'app-detalle-modal',
